@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travelo — Case Study</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --bg:#FFFFFF;
+    --panel:#FFFFFF;
+    --panel-2:#F4F4F1;
+    --ink:#1A241F;
+    --ink-dim:#6C7669;
+    --green:#1F4A3D;
+    --green-soft:#3F7A63;
+    --gold:#A9803F;
+    --line: rgba(26,36,31,0.14);
+    --cream-on-green:#F7F3EA;
+    --gold-light:#D9BB7C;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .serif{ font-family:'Fraunces', serif; }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--green);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  section{
+    padding:100px 8vw;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  @media (max-width:700px){
+    section{ padding:64px 6vw; }
+  }
+
+  /* ---------- HERO ---------- */
+  /* ---------- HERO ---------- */
+
+.hero{
+  min-height:100vh;
+  padding-top:64px;
+  padding-bottom:64px;
+
+  background:
+    radial-gradient(
+      circle at 85% 8%,
+      rgba(31,74,61,0.08),
+      transparent 45%
+    ),
+    var(--bg);
+}
+
+/* Top row: Case Study + Meta information */
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:70px;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.hero-mark{
+  font-family:'Fraunces', serif;
+  font-size:20px;
+  letter-spacing:0.02em;
+}
+
+.meta-row{
+  display:flex;
+  gap:36px;
+  flex-wrap:wrap;
+}
+
+.meta-item{
+  font-size:12px;
+  color:var(--ink-dim);
+}
+
+.meta-item span{
+  display:block;
+  color:var(--ink);
+  font-size:13px;
+  margin-top:4px;
+  font-weight:500;
+}
+
+/* ---------- MAIN HERO CONTENT ---------- */
+
+.hero-main{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(420px, 1fr);
+  align-items:center;
+  gap:70px;
+}
+
+/* Text side */
+.hero-content{
+  max-width:760px;
+}
+
+.hero h1{
+  font-size:clamp(40px, 6vw, 92px);
+  font-weight:400;
+  line-height:1.02;
+  margin:0 0 28px 0;
+  max-width:16ch;
+}
+
+.hero h1 em{
+  color:var(--green-soft);
+  font-style:italic;
+}
+
+.hero-sub{
+  max-width:52ch;
+  font-size:17px;
+  line-height:1.6;
+  color:var(--ink-dim);
+  font-weight:400;
+}
+
+/* ---------- MACBOOK / HERO IMAGE ---------- */
+
+.hero-visual{
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  width:100%;
+}
+
+.hero-visual img{
+  width:100%;
+  max-width:920px;
+  height:auto;
+  display:block;
+
+  filter:drop-shadow(
+    0 30px 50px rgba(26,36,31,0.22)
+  );
+
+  transform:translateX(20px);
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width:1000px){
+
+  .hero-main{
+    grid-template-columns:1fr;
+    gap:50px;
+  }
+
+  .hero-visual{
+    justify-content:center;
+  }
+
+  .hero-visual img{
+    max-width:760px;
+    transform:none;
+  }
+}
+
+@media (max-width:600px){
+
+  .hero{
+    padding-top:40px;
+    padding-bottom:50px;
+  }
+
+  .hero-top{
+    margin-bottom:50px;
+  }
+
+  .meta-row{
+    gap:20px;
+  }
+
+  .hero-main{
+    gap:40px;
+  }
+
+  .hero h1{
+    font-size:clamp(42px, 12vw, 64px);
+  }
+
+  .hero-sub{
+    font-size:15px;
+  }
+
+  .hero-visual img{
+    width:110%;
+    max-width:none;
+    margin-left:-5%;
+  }
+}
+
+  /* ---------- PROBLEM ---------- */
+  .problem-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:60px;
+    margin-top:48px;
+    align-items:start;
+  }
+  @media (max-width:800px){ .problem-grid{ grid-template-columns:1fr; } }
+  .problem-statement{
+    font-family:'Fraunces', serif;
+    font-size:clamp(26px,3.4vw,38px);
+    font-weight:400;
+    line-height:1.28;
+  }
+  .problem-statement .hl{ color:var(--gold); font-style:italic; }
+  .stat-stack{ display:flex; flex-direction:column; gap:0; }
+  .stat-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+    gap:20px;
+  }
+  .stat-row:last-child{ border-bottom:1px solid var(--line); }
+  .stat-num{ font-family:'Fraunces', serif; font-size:34px; color:var(--gold); white-space:nowrap; }
+  .stat-label{ font-size:13px; color:var(--ink-dim); text-align:right; max-width:32ch; line-height:1.5; }
+
+  /* ---------- COMPETITORS ---------- */
+  .matrix-intro{ font-size:14px; line-height:1.7; color:var(--ink-dim); max-width:62ch; margin-top:20px; }
+  .matrix-grid{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:700px){ .matrix-grid{ grid-template-columns:1fr; } }
+  .matrix-cell{
+    background:var(--panel);
+    padding:32px 30px;
+    min-height:170px;
+    display:flex;
+    flex-direction:column;
+  }
+  .matrix-cell.is-travelo{
+    background:rgba(169,128,63,0.07);
+  }
+  .matrix-cell h4{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    margin:0 0 18px;
+  }
+  .matrix-cell.is-travelo h4{ color:var(--gold); }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+  .chip{
+    font-size:13px;
+    padding:7px 14px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  .chip.travelo-chip{
+    background:var(--green);
+    color:var(--cream-on-green);
+    border-color:var(--green);
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:14px;
+  }
+  .matrix-cell .cell-note{ margin-top:14px; font-size:12.5px; color:var(--ink-dim); line-height:1.5; }
+  .quad-note{ font-size:14px; line-height:1.7; color:var(--ink-dim); margin-top:28px; max-width:62ch; }
+  .quad-note b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- SCREENS ---------- */
+  .screen-grid{
+  margin-top:48px;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:10px;              /* minimal spacing */
+  background:#FFFFFF; /* removes black/dark grid lines */
+}
+  @media (max-width:900px){ .screen-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .screen-grid{ grid-template-columns:1fr; } }
+  .screen-card{
+    background:var(--panel);
+    display:flex;
+    flex-direction:column;
+  }
+ .screen-frame{
+  height:500px;
+  overflow:hidden;
+  position:relative;
+  background:#fff;
+  border-radius:0;
+}
+
+.screen-frame img{
+  width:100%;
+  height:auto;
+  min-height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:top;
+  transition:transform .6s ease;
+}
+
+.screen-card:hover .screen-frame img{
+  transform:translateY(-4%) scale(1.01);
+}
+  .screen-cap{
+    padding:16px 18px 20px;
+  }
+  .screen-cap .tag{ font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; display:block; }
+  .screen-cap p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.55; }
+
+  /* ---------- DIFFERENTIATION ---------- */
+  .diff-grid{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+  }
+  @media (max-width:800px){ .diff-grid{ grid-template-columns:1fr; } }
+  .diff-card{
+    background:var(--green);
+    padding:38px 30px;
+  }
+  .diff-num{ font-family:'Fraunces', serif; font-style:italic; color:var(--gold-light); font-size:15px; }
+  .diff-card h3{ font-size:21px; font-weight:400; margin:16px 0 12px; color:var(--cream-on-green); }
+  .diff-card p{ font-size:13.5px; color:rgba(247,243,234,0.72); line-height:1.6; margin:0; }
+
+  /* ---------- CLOSE ---------- */
+  .close-sec{ border-bottom:none; padding-bottom:80px; }
+  .close-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    margin-top:40px;
+  }
+  @media (max-width:800px){ .close-grid{ grid-template-columns:1fr; } }
+  .close-sec h2{ font-size:clamp(28px,4vw,44px); font-weight:400; max-width:14ch; }
+  .tool-list{ list-style:none; padding:0; margin-top:70px; display:flex; flex-direction:column; gap:12px; }
+  .tool-list li{ display:flex; justify-content:space-between; font-size:18px; padding-bottom:12px; border-bottom:1px solid var(--line); color:var(--ink-dim); }
+  .tool-list li b{ color:var(--ink); font-weight:450; }
+  .footer-note{ margin-top:60px; font-size:12px; color:var(--ink-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+</style>
+</head>
+<body>
+
+<!-- 1: HERO -->
+<section class="hero">
+
+  <div class="hero-top">
+
+    <div class="hero-mark">
+      Case Study · 01
+    </div>
+
+    <div class="meta-row">
+
+      <div class="meta-item">
+        Category
+        <span>Luxury Travel Platform</span>
+      </div>
+
+      <div class="meta-item">
+        Role
+        <span>Product Designer</span>
+      </div>
+
+      <div class="meta-item">
+        Surfaces
+        <span>Web, 6 core screens</span>
+      </div>
+
+      <div class="meta-item">
+        Status
+        <span>Visual system built</span>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- NEW: TWO COLUMN HERO -->
+  <div class="hero-main">
+
+    <!-- LEFT: TEXT -->
+    <div class="hero-content">
+
+      <div class="hero-label">
+        TRAVELO
+      </div>
+
+      <h1>
+        Choosing a trip
+        <br>
+        by how you want
+        <br>
+        to <em>feel</em>, not where.
+      </h1>
+
+      <p class="hero-sub">
+        A bespoke travel platform for people who already have money —
+        the constraint isn't budget, it's decision fatigue. Travelo
+        replaces the endless-destination-grid with mood, curation,
+        and a private ledger of the journey itself.
+      </p>
+
+    </div>
+
+
+    <!-- RIGHT: MACBOOK IMAGE -->
+    <div class="hero-visual">
+
+      <img
+        src="./assets/travelo-mockup.png"
+        alt="Travelo website shown on a MacBook"
+      >
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 2: PROBLEM -->
+<section>
+  <div class="eyebrow">The Problem</div>
+  <div class="problem-grid">
+    <div class="problem-statement">
+      High-net-worth travelers don't lack options,  they're <span class="hl">drowning</span> in identical villa listings, generic "top 10" itineraries, and booking flows built for volume, not intimacy.
+    </div>
+    <div class="stat-stack">
+      <div class="stat-row"><div class="stat-num">92%</div><div class="stat-label">of luxury travel sites open with a destination grid — none open by asking how the traveler wants to feel</div></div>
+      <div class="stat-row"><div class="stat-num">0</div><div class="stat-label">of the reviewed competitors offer a post-trip "journal" — the experience ends the moment the booking is confirmed</div></div>
+      <div class="stat-row"><div class="stat-num">3+</div><div class="stat-label">tiers of access is the norm, but most sites bury membership value under generic "concierge" language</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: COMPETITORS -->
+<section>
+  <div class="eyebrow">The Landscape</div>
+  <h2 class="serif" style="font-size:clamp(26px,3.4vw,36px); font-weight:400; margin:20px 0 0; max-width:20ch;">Most competitors are either fully human, or fully app. Travelo sits in the gap.</h2>
+  <p class="matrix-intro">Seven players, sorted by who plans the trip and how tailored it is.</p>
+
+  <div class="matrix-grid">
+    <div class="matrix-cell">
+      <h4>Human-led · Bespoke</h4>
+      <div class="chip-row">
+        <span class="chip">Black Tomato</span>
+        <span class="chip">Scott Dunn</span>
+        <span class="chip">Abercrombie &amp; Kent</span>
+      </div>
+      <p class="cell-note">Real experts, real trust — but no visible product. Everything routes through an "enquire now" form.</p>
+    </div>
+    <div class="matrix-cell">
+      <h4>Human-led · Packaged</h4>
+      <div class="chip-row">
+        <span class="chip">Original Travel</span>
+        <span class="chip">Kensington Tours</span>
+      </div>
+      <p class="cell-note">Fixed itineraries with an agent layer on top — faster to book, less personal than the bespoke agencies.</p>
+    </div>
+    <div class="matrix-cell is-travelo">
+      <h4>Digital · Bespoke</h4>
+      <div class="chip-row">
+        <span class="chip travelo-chip">Travelo</span>
+      </div>
+      <p class="cell-note">The gap: self-serve speed with the emotional framing of a concierge, plus a journal that outlives checkout.</p>
+    </div>
+    <div class="matrix-cell">
+      <h4>Digital · Packaged</h4>
+      <div class="chip-row">
+        <span class="chip">Airbnb Luxe</span>
+        <span class="chip">Journee (app)</span>
+      </div>
+      <p class="cell-note">Searchable and fast, but closer to inventory than a curated relationship.</p>
+    </div>
+  </div>
+
+  <!-- <p class="quad-note">Travelo's bet: keep the self-serve speed of a digital product, borrow the emotional framing of a human concierge — and extend the relationship past checkout with a personal travel journal, which none of the seven reviewed competitors offer.</p> -->
+</section>
+
+<!-- 4: SCREENS -->
+<!-- ---------- SCREENS ---------- -->
+<section class="screens-section">
+  <div class="eyebrow">The Product</div>
+  <h2 class="serif" style="font-size:clamp(26px,3.4vw,36px); font-weight:400; margin:20px 0 0;">Six screens, one thesis: feeling before filtering.</h2>
+  <div class="screen-grid">
+
+    <!-- HOME -->
+    <article class="screen-card">
+      <div class="screen-frame">
+        <img
+          src="assets/travelo-home.png"
+          alt="Travelo Home page"
+        />
+      </div>
+
+      <div class="screen-cap">
+        <span class="tag">Home</span>
+        <p>
+          Opens with "how do you want to feel" instead of a destination
+          search bar — mood as the primary filter.
+        </p>
+      </div>
+    </article>
+
+
+    <!-- EXPERIENCES -->
+    <article class="screen-card">
+      <div class="screen-frame">
+        <img
+          src="assets/travelo-experiences.png"
+          alt="Travelo Experiences page"
+        />
+      </div>
+
+      <div class="screen-cap">
+        <span class="tag">Experiences</span>
+        <p>
+          Category chips (Wellness, Adventure, Yachting) sit under the
+          mood layer — a second, optional filter, not the entry point.
+        </p>
+      </div>
+    </article>
+
+
+    <!-- DESTINATION DETAIL -->
+    <article class="screen-card">
+      <div class="screen-frame">
+        <img
+          src="assets/travelo-experience-detail.png"
+          alt="Travelo Destination Detail page"
+        />
+      </div>
+
+      <div class="screen-cap">
+        <span class="tag">Destination Detail</span>
+        <p>
+          Day-by-day itinerary with named touches (Champagne Check-in,
+          Rooftop Lounge) — sells the moment, not the amenity list.
+        </p>
+      </div>
+    </article>
+
+
+    <!-- TRAVEL JOURNAL -->
+    <article class="screen-card">
+      <div class="screen-frame">
+        <img
+          src="assets/travelo-travel-journal.png"
+          alt="Travelo Travel Journal page"
+        />
+      </div>
+
+      <div class="screen-cap">
+        <span class="tag">Travel Journal</span>
+        <p>
+          A visual archive that turns completed journeys into stories,
+          memories and editorial inspiration.
+        </p>
+      </div>
+    </article>
+
+
+    <!-- MEMBERSHIP -->
+    <article class="screen-card">
+      <div class="screen-frame">
+        <img
+          src="assets/travelo-membership.png"
+          alt="Travelo Membership page"
+        />
+      </div>
+
+      <div class="screen-cap">
+        <span class="tag">Membership</span>
+        <p>
+          Positions membership as access to highly curated travel,
+          privileges and personalised concierge experiences.
+        </p>
+      </div>
+    </article>
+
+
+    <!-- ABOUT US -->
+    <article class="screen-card">
+      <div class="screen-frame">
+        <img
+          src="assets/travelo-about.png"
+          alt="Travelo About Us page"
+        />
+      </div>
+
+      <div class="screen-cap">
+        <span class="tag">About Us</span>
+        <p>
+          Introduces the philosophy, curators and principles behind
+          the Travelo experience.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- 5: DIFFERENTIATION -->
+<section>
+  <div class="eyebrow">What Carries the Idea</div>
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-num">— Entry point</div>
+      <h3>Mood Discovery</h3>
+      <p>Replaces the destination grid with an emotional filter (Peaceful, Adventure, Luxury, Nightlife, Nature) — a genuinely different information architecture, not a re-skin.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">— Retention</div>
+      <h3>The Journal</h3>
+      <p>A private ledger of each completed trip — route, spend, memories. Turns a one-time transaction into an archive worth returning to.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">— Trust</div>
+      <h3>Named Membership</h3>
+      <p>Three legible tiers with specific privileges instead of vague "VIP concierge" copy — makes the value of paying more visible and comparable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6: CLOSE -->
+<section class="close-sec">
+  <div class="eyebrow"> Where This Stands</div>
+  <div class="close-grid">
+    <div>
+      <h2 class="serif">Visual system is built. The interaction layer — flows, states, edge cases — is next.</h2>
+    </div>
+    <div>
+      <ul class="tool-list">
+        <li><span>Design tool</span><b>Figma</b></li>
+        <li><span>Typography</span><b>Editorial serif + clean sans</b></li>
+        <li><span>Palette</span><b>Deep green, cream, gold</b></li>
+        <li><span>Next step</span><b>Prototype the booking &amp; journal flows end-to-end</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>Travelo — Product Design Case Study</span>
+    <span>Competitive set reviewed: Black Tomato, Original Travel, Scott Dunn, A&amp;K, Kensington Tours, Airbnb Luxe, Journee</span>
+  </div>
+</section>
+
+</body>
+</html>
